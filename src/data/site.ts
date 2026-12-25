@@ -34,16 +34,16 @@ export const projects: Project[] = [
   {
     slug: 'sentinel',
     name: 'SENTINEL',
-    kind: 'Fault-tolerant motor testbench, team of two',
+    kind: 'Fault monitoring with machine learning, team of two',
     year: '2026',
     oneLiner:
-      'A motor controller that scores how far it can trust its sensors, then limits its own power in steps instead of only running or stopping.',
+      'A platform that watches a real motor, uses machine learning to flag unusual behaviour, and limits power when its data can’t be trusted.',
     highlights: [
-      'Four controllers work together: an STM32 drives the motor, two Arduinos carry data over a CAN bus, and an ESP32 publishes it over Wi-Fi.',
+      'A Python workstation combines Isolation Forest, One-Class SVM, Mahalanobis distance and drift monitoring against a healthy baseline.',
       'Across 57,670 recorded telemetry rows, no command broke the 30% cap in degraded mode or the zero-output rule in fail-safe.',
-      'A failed sensor bus is cleared and re-read before the motor may move again.',
+      'Live data flows from four controllers over CAN, Wi-Fi and MQTT to the workstation and a 3D web dashboard.',
     ],
-    tags: ['STM32', 'C', 'CAN', 'ESP32', 'MQTT', 'Python', 'scikit-learn'],
+    tags: ['Python', 'scikit-learn', 'Anomaly detection', 'C', 'MQTT', 'STM32'],
     links: [
       { label: 'Try the simulator', href: 'https://jatinacharya421ai.github.io/sentinel/' },
       { label: 'Source on GitHub', href: 'https://github.com/jatinacharya421ai/sentinel' },
@@ -53,19 +53,19 @@ export const projects: Project[] = [
       'A motor told to run fast may read as slow because it is loaded, its encoder has come loose, its power is gone, or the reading is simply old. The symptoms look alike but need different responses, so the controller has to judge its information as well as the command.',
     sections: [
       {
+        heading: 'Spotting unusual behaviour',
+        items: [
+          'A 3D interface and a Python workstation read the telemetry. Neither can command the motor.',
+          'The workstation compares the motor with a measured reference, using Isolation Forest, One-Class SVM, Mahalanobis distance and a drift monitor.',
+        ],
+      },
+      {
         heading: 'How it decides',
         items: [
           'Throttle, motion-sensor and network confidence combine into one health score from 0 to 100.',
           'Below 90 it warns, below 70 it caps power at 30%, and below 40 it latches the output at zero.',
           'An emergency stop or a lost current sensor skips the score, so healthy sensors can’t average it away.',
           'Recovery is slower than failure. Each step back needs a steady period, and a fail-safe needs a deliberate reset and a separate re-arm.',
-        ],
-      },
-      {
-        heading: 'Watching from outside',
-        items: [
-          'A 3D interface and a Python workstation read the telemetry. Neither can command the motor.',
-          'The workstation compares the motor with a measured reference, using Isolation Forest, One-Class SVM, Mahalanobis distance and a drift monitor.',
         ],
       },
       {
@@ -117,7 +117,7 @@ export const projects: Project[] = [
       'The robot follows its path, avoids obstacles, runs its pump for a set time at the dry zone, then resumes patrol.',
       'Presented at Synchron’25, the Sensors & Tech flagship event at Manipal Institute of Technology.',
     ],
-    tags: ['Robotics', 'IoT', 'Soil-moisture sensing', 'Wi-Fi', 'Precision agriculture'],
+    tags: ['C', 'IoT', 'Wi-Fi', 'Robotics'],
     links: [{ label: 'More on LinkedIn', href: 'https://www.linkedin.com/in/jatin-acharya-36479628a/' }],
     context: 'Built with Aymaan Tihami, Tarosh Singh and Aryan Patil.',
     problem:
@@ -168,9 +168,9 @@ export const certificates = [
 ];
 
 export const skills = [
-  { group: 'Languages', items: 'C, Python, SQL' },
-  { group: 'Embedded', items: 'STM32, Arduino, ESP32, CAN, I²C, UART, PWM, MQTT, sensor integration' },
-  { group: 'AI and ML', items: 'scikit-learn, anomaly detection, prompt engineering' },
-  { group: 'Foundations', items: 'Data structures, object-oriented programming, relational databases' },
+  { group: 'Languages', items: 'Python, C, SQL' },
+  { group: 'AI and data', items: 'scikit-learn, anomaly detection, pandas, NumPy, prompt engineering' },
+  { group: 'Software', items: 'Data structures and algorithms, object-oriented programming, relational databases, MQTT' },
   { group: 'Tools', items: 'Git, GitHub, STM32CubeIDE' },
+  { group: 'Embedded', items: 'STM32, Arduino, ESP32, CAN, I²C, UART' },
 ];

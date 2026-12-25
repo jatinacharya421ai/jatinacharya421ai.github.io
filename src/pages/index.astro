@@ -5,16 +5,16 @@ import { projects, experience, certificates, skills, links } from '../data/site'
 ---
 
 <Base
-  title="Jatin Acharya — Cyber Physical Systems student, MIT Manipal"
-  description="Third-year Cyber Physical Systems student at Manipal Institute of Technology. Co-built SENTINEL, a fault-tolerant motor testbench, and IrriGo, a robot that waters only the zones that need it."
+  title="Jatin Acharya — Software and AI, MIT Manipal"
+  description="Third-year student at Manipal Institute of Technology who writes software in Python, C and SQL. Co-built SENTINEL, a fault-monitoring platform with machine learning, and IrriGo, a robot that waters only the zones that need it."
 >
   <section class="hero grid" aria-labelledby="hero-h">
     <div class="hero-text">
       <h1 id="hero-h" class="display" data-rise style="--i:0">Software that <br />moves things.</h1>
       <p class="hero-line" data-rise style="--i:1">
-        I’m Jatin Acharya, a third-year Cyber Physical Systems student at Manipal Institute of Technology. I write software for machines: a motor controller that knows when to doubt its sensors, and a robot that waters only the dry parts of a field.
+        I’m Jatin Acharya, a third-year Cyber Physical Systems student at Manipal Institute of Technology. I write software in Python and C, from machine learning that spots a motor behaving oddly to the code that drives a watering robot.
       </p>
-      <p class="muted hero-open" data-rise style="--i:2">Open to internships in embedded software, software development, AI and robotics.</p>
+      <p class="muted hero-open" data-rise style="--i:2">Open to internships in software development and AI/ML.</p>
       <div class="actions" data-rise style="--i:3">
         <a class="button" href="#work">See my work</a>
         <a class="arrow" href={links.resume}>Resume <span aria-hidden="true">↗</span></a>
@@ -27,13 +27,13 @@ import { projects, experience, certificates, skills, links } from '../data/site'
   <section class="summary grid" aria-labelledby="summary-h">
     <h2 id="summary-h" class="sr-only">In short</h2>
     <p class="summary-lead head" data-reveal>
-      My degree sits between software and the physical world: sensors that read it, code that decides, and machines that act on it.
+      I like software that has to deal with the real world, where data is noisy, late or wrong and the program still has to make a good decision.
     </p>
     <div class="summary-cols">
       <p data-reveal style="--i:0"><strong>Now.</strong> B.Tech in Cyber Physical Systems at Manipal Institute of Technology, 2024 to 2028, CGPA 7.17.</p>
-      <p data-reveal style="--i:1"><strong>Built.</strong> SENTINEL, a motor testbench on STM32, CAN and ESP32, and IrriGo, a watering robot presented at Synchron’25.</p>
+      <p data-reveal style="--i:1"><strong>Built.</strong> SENTINEL, a fault-monitoring platform with machine learning in Python, and the C software for IrriGo, a watering robot.</p>
       <p data-reveal style="--i:2"><strong>Learning.</strong> Python, SQL and data structures, with every solution <a href={links.neetcode}>public on GitHub</a>. Generative AI through IBM’s courses.</p>
-      <p data-reveal style="--i:3"><strong>Looking for.</strong> An internship in embedded software, AI or robotics where I can work on something people use.</p>
+      <p data-reveal style="--i:3"><strong>Looking for.</strong> A software or AI/ML internship where I can work on something people use.</p>
     </div>
   </section>
 
@@ -124,7 +124,7 @@ import { projects, experience, certificates, skills, links } from '../data/site'
 
   <section class="contact grid" id="contact" aria-labelledby="contact-h">
     <h2 id="contact-h" class="sr-only">Contact</h2>
-    <p class="contact-line head" data-reveal>Hiring interns for embedded software, AI or robotics? I’d like to hear from you.</p>
+    <p class="contact-line head" data-reveal>Hiring software or AI interns? I’d like to hear from you.</p>
     <div class="contact-links" data-reveal>
       <p class="contact-q">Write to me</p>
       {links.email && <p><a href={`mailto:${links.email}`}>{links.email}</a> <button class="copy" type="button" data-copy={links.email} hidden>Copy</button></p>}
