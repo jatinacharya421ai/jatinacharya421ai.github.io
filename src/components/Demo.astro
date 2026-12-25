@@ -1,0 +1,31 @@
+---
+// A simplified illustration of IrriGo's documented flow: dry zone → mission → pump → patrol.
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const zones = [
+  { id: 'A', value: 62 },
+  { id: 'B', value: 24 },
+  { id: 'C', value: 48 },
+];
+---
+
+{slug === 'irrigo' && (
+  <div class="demo" data-ui data-demo="zones">
+    <p class="demo-title">Try a dry spell</p>
+    <p class="muted demo-note">Move a zone’s soil moisture and see where the robot goes.</p>
+    {zones.map((z) => (
+      <label class="demo-range">
+        <span>Zone {z.id} <strong data-show={z.id}>{z.value}</strong>%</span>
+        <input type="range" min="0" max="100" value={z.value} data-zone={z.id} />
+      </label>
+    ))}
+    <div class="demo-out" aria-live="polite">
+      <p><span class="muted">Base station</span> <strong data-out="base">Zone B is dry</strong></p>
+      <p><span class="muted">Robot</span> <strong data-out="robot">Drives to zone B, runs the pump, resumes patrol</strong></p>
+    </div>
+    <p class="small muted demo-note">A simplified illustration. It treats anything under 35% as dry, which is not the robot’s real threshold.</p>
+  </div>
+)}

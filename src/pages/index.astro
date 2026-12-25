@@ -1,0 +1,137 @@
+---
+import Base from '../layouts/Base.astro';
+import Demo from '../components/Demo.astro';
+import { projects, experience, certificates, skills, links } from '../data/site';
+---
+
+<Base
+  title="Jatin Acharya — Cyber Physical Systems student, MIT Manipal"
+  description="Third-year Cyber Physical Systems student at Manipal Institute of Technology. Co-built SENTINEL, a fault-tolerant motor testbench, and IrriGo, a robot that waters only the zones that need it."
+>
+  <section class="hero grid" aria-labelledby="hero-h">
+    <div class="hero-text">
+      <h1 id="hero-h" class="display" data-rise style="--i:0">Software that <br />moves things.</h1>
+      <p class="hero-line" data-rise style="--i:1">
+        I’m Jatin Acharya, a third-year Cyber Physical Systems student at Manipal Institute of Technology. I write software for machines: a motor controller that knows when to doubt its sensors, and a robot that waters only the dry parts of a field.
+      </p>
+      <p class="muted hero-open" data-rise style="--i:2">Open to internships in embedded software, software development, AI and robotics.</p>
+      <div class="actions" data-rise style="--i:3">
+        <a class="button" href="#work">See my work</a>
+        <a class="arrow" href={links.resume}>Resume <span aria-hidden="true">↗</span></a>
+        <a class="arrow" href={links.github}>GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <aside class="hero-demo" aria-label="IrriGo, simplified" data-rise style="--i:4"><Demo slug="irrigo" /></aside>
+  </section>
+
+  <section class="summary grid" aria-labelledby="summary-h">
+    <h2 id="summary-h" class="sr-only">In short</h2>
+    <p class="summary-lead head" data-reveal>
+      My degree sits between software and the physical world: sensors that read it, code that decides, and machines that act on it.
+    </p>
+    <div class="summary-cols">
+      <p data-reveal style="--i:0"><strong>Now.</strong> B.Tech in Cyber Physical Systems at Manipal Institute of Technology, 2024 to 2028, CGPA 7.17.</p>
+      <p data-reveal style="--i:1"><strong>Built.</strong> SENTINEL, a motor testbench on STM32, CAN and ESP32, and IrriGo, a watering robot presented at Synchron’25.</p>
+      <p data-reveal style="--i:2"><strong>Learning.</strong> Python, SQL and data structures, with every solution <a href={links.neetcode}>public on GitHub</a>. Generative AI through IBM’s courses.</p>
+      <p data-reveal style="--i:3"><strong>Looking for.</strong> An internship in embedded software, AI or robotics where I can work on something people use.</p>
+    </div>
+  </section>
+
+  <section class="work grid" id="work" aria-labelledby="work-h">
+    <div class="rail">
+      <h2 id="work-h" class="head">Selected work</h2>
+    </div>
+    <div class="entries">
+      {projects.map((p) => (
+        <article class="entry" id={p.slug} aria-labelledby={`${p.slug}-h`}>
+          <div class="entry-text">
+            <h3 id={`${p.slug}-h`} class="lead" data-reveal><a href={`/work/${p.slug}`}>{p.name}</a></h3>
+            <p class="small muted entry-meta" data-reveal>{p.kind}, {p.year}</p>
+            <p class="entry-line" data-reveal>{p.oneLiner}</p>
+            <ul class="points" data-reveal>
+              {p.highlights.map((h) => <li>{h}</li>)}
+            </ul>
+            {p.context && <p class="entry-line" data-reveal>{p.context}</p>}
+            <p class="small muted entry-tags" data-reveal>{p.tags.join(', ')}</p>
+            <p class="entry-links" data-reveal>
+              <a class="arrow" href={`/work/${p.slug}`}>Case study <span aria-hidden="true">→</span></a>
+              {p.links.map((l) => <a href={l.href}>{l.label}</a>)}
+            </p>
+          </div>
+          <figure class="entry-fig" data-reveal>
+            <a href={`/work/${p.slug}`} tabindex="-1" aria-hidden="true">
+              <img src={p.shot.src} alt="" width={p.shot.width} height={p.shot.height} loading="lazy" />
+            </a>
+            <figcaption class="small muted">{p.shot.caption}</figcaption>
+          </figure>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="experience grid" id="experience" aria-labelledby="experience-h">
+    <div class="rail">
+      <h2 id="experience-h" class="head">Experience</h2>
+    </div>
+    <div class="column">
+      <h3 class="group-name" data-reveal>Campus roles</h3>
+      <ul class="rows" role="list">
+        {experience.map((e) => (
+          <li class="row" data-reveal>
+            <span class="row-name">{e.role}</span>
+            <span class="row-value nums">{e.dates}</span>
+            <span class="row-detail">{e.org}</span>
+          </li>
+        ))}
+      </ul>
+
+      <h3 class="group-name" data-reveal>Skills</h3>
+      <ul class="rows" role="list">
+        {skills.map((s) => (
+          <li class="row row-skill" data-reveal>
+            <span class="row-name">{s.group}</span>
+            <span class="row-detail">{s.items}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="margin">
+      <h3 class="group-name group-first" data-reveal>Certificates</h3>
+      <ul class="rows" role="list">
+        {certificates.map((c) => (
+          <li class="row" data-reveal>
+            <span class="row-name"><a href={c.href}>{c.name}</a></span>
+            <span class="row-value nums">{c.date}</span>
+            <span class="row-detail">{c.by}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="about grid" id="about" aria-labelledby="about-h">
+    <div class="rail">
+      <h2 id="about-h" class="head">About</h2>
+    </div>
+    <div class="column letter">
+      <p data-reveal>I’m Jatin, from Jaipur, studying Cyber Physical Systems at Manipal Institute of Technology and graduating in 2028.</p>
+      <p data-reveal>IrriGo started from a simple flaw: farming treats a whole field as one uniform area. We put the sensing in each zone and <mark>sent water only where it was needed</mark>.</p>
+      <p data-reveal>SENTINEL asked a harder question: what should a machine do when it can’t trust what it senses? Our answer was to slow down in steps, and to stop only when it has to.</p>
+      <p data-reveal>Outside class I’ve helped run HackerRank Campus Crew, Goonj and Revels, and I practise Python and SQL in public.</p>
+      <p class="sign" data-reveal>Jatin Acharya</p>
+    </div>
+  </section>
+
+  <section class="contact grid" id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h" class="sr-only">Contact</h2>
+    <p class="contact-line head" data-reveal>Hiring interns for embedded software, AI or robotics? I’d like to hear from you.</p>
+    <div class="contact-links" data-reveal>
+      <p class="contact-q">Write to me</p>
+      {links.email && <p><a href={`mailto:${links.email}`}>{links.email}</a> <button class="copy" type="button" data-copy={links.email} hidden>Copy</button></p>}
+      <p><a href={links.linkedin}>LinkedIn</a></p>
+      <p><a href={links.github}>GitHub</a></p>
+      <p><a href={links.resume}>Resume</a></p>
+      <p class="small contact-where">Jaipur and Manipal, India.</p>
+    </div>
+  </section>
+</Base>
