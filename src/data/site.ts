@@ -32,6 +32,67 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: 'benchmate',
+    name: 'BenchMate',
+    kind: 'Multi-agent assistant with FastAPI and Gemini',
+    year: '2026',
+    oneLiner:
+      'Ask a motor testbench what would happen, and get an answer backed by a test it just ran, with the run and timestamp cited.',
+    highlights: [
+      'One chat box sends each question to one of three agents. Each can use only its own tools: run a simulated test, query stored runs in SQLite, or search project notes.',
+      'Answers cite the run and time, or the note, they came from. Citations that no tool returned are removed before you see them.',
+      'Uses Gemini function calling when a key is set and falls back to fixed rules otherwise. In rule mode it sent 26 of 28 held-out questions to the right agent.',
+    ],
+    tags: ['Python', 'FastAPI', 'SQLite', 'Gemini', 'BM25', 'C', 'JavaScript'],
+    links: [{ label: 'Source on GitHub', href: 'https://github.com/jatinacharya421ai/benchmate' }],
+    context: 'An assistant for SENTINEL. Every test runs on a simulation of its C controller, never on the real hardware.',
+    problem:
+      'Asking what a controller would do in a fault usually means reading its code or setting up a test by hand. An assistant can answer faster, but only if its answer comes from a test or a document rather than from a language model’s guess.',
+    sections: [
+      {
+        heading: 'Three agents, each with its own tools',
+        items: [
+          'Tester answers “what happens if…” by compiling and running SENTINEL’s C controller against the requested fault, then looking up the fault codes it raised.',
+          'Analyst answers “why did the last run stop?” by reading stored runs from SQLite.',
+          'Guide answers “how is health calculated?” by searching SENTINEL’s notes with BM25.',
+        ],
+      },
+      {
+        heading: 'Keeping answers honest',
+        items: [
+          'Every claim carries a citation such as [run 1 @ 5.55s]. A citation that no tool returned is stripped before the answer is shown.',
+          'If the Gemini call fails or no key is set, fixed rules pick the agent and write the answer, so the app still works.',
+          'The FastAPI server limits each visitor to 20 questions a minute and 500 characters a question. Tests run with pytest in GitHub Actions, and the app ships as a Docker image.',
+        ],
+      },
+      {
+        heading: 'What it doesn’t prove',
+        items: [
+          'Results come from a simulation, not the bench, and are not for real safety decisions.',
+          'The 28 held-out questions were written alongside the project, so they are a check, not a benchmark. Rule mode misses wording like “pull the network cable”.',
+          'The Gemini path is tested against a stand-in for the API and has not yet been scored with the real model. The code was written with AI assistance.',
+        ],
+      },
+    ],
+    figure: {
+      heading: 'Held-out results, rule mode',
+      caption: 'Share correct on 28 questions not used for tuning (python -m benchmate.evaluate).',
+      bars: [
+        { label: 'Right agent', value: 26 / 28, display: '26 / 28', tone: 'accent' },
+        { label: 'Right faults', value: 8 / 10, display: '8 / 10', tone: 'muted' },
+        { label: 'Right note', value: 1, display: '13 / 13', tone: 'muted' },
+      ],
+    },
+    stack: 'Python, FastAPI, SQLite, C, Gemini function calling, BM25 search, pytest, Docker, plain JavaScript',
+    shot: {
+      src: '/img/benchmate-answer.webp',
+      alt: 'BenchMate answering “What happens if the heartbeat is lost at 80%?” with the run it simulated, the fault code it looked up, and a chart of requested and allowed power',
+      width: 760,
+      height: 560,
+      caption: 'A real answer in rule mode: the Tester agent ran the test, cited the run and plotted requested and allowed power.',
+    },
+  },
+  {
     slug: 'sentinel',
     name: 'SENTINEL',
     kind: 'Fault monitoring with machine learning, team of two',
@@ -168,9 +229,16 @@ export const certificates = [
 ];
 
 export const skills = [
-  { group: 'Languages', items: 'Python, C, SQL' },
-  { group: 'AI and data', items: 'scikit-learn, anomaly detection, pandas, NumPy, prompt engineering' },
-  { group: 'Software', items: 'Data structures and algorithms, object-oriented programming, relational databases, MQTT' },
-  { group: 'Tools', items: 'Git, GitHub, STM32CubeIDE' },
-  { group: 'Embedded', items: 'STM32, Arduino, ESP32, CAN, I²C, UART' },
+  { group: 'Languages', items: 'Python, C, SQL, JavaScript' },
+  { group: 'Backend', items: 'FastAPI, REST APIs, SQLite, relational databases, Docker' },
+  { group: 'AI and data', items: 'LLM function calling, multi-agent routing, BM25 retrieval, scikit-learn, anomaly detection, pandas, NumPy' },
+  { group: 'Core CS', items: 'Data structures and algorithms, object-oriented programming, DBMS' },
+  { group: 'Tools', items: 'Git, GitHub Actions, pytest' },
+  { group: 'Embedded', items: 'STM32, Arduino, ESP32, CAN, MQTT' },
+];
+
+export const achievements = [
+  { name: 'NeetCode practice repo', note: 'Data structures and algorithms, SQL, Python and OOP, all public', href: 'https://github.com/jatinacharya421ai/neetcode-submissions' },
+  { name: 'State English Debate Competition', note: '3rd place' },
+  { name: 'State Badminton Championship', note: '5th place' },
 ];
