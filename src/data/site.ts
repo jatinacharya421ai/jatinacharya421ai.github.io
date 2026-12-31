@@ -32,64 +32,142 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: 'benchmate',
-    name: 'BenchMate',
-    kind: 'Multi-agent assistant with FastAPI and Gemini',
+    slug: 'askora',
+    name: 'Askora AI',
+    kind: 'Multi-agent assistant with FastAPI, LangGraph and React',
     year: '2026',
     oneLiner:
-      'Ask a motor testbench what would happen, and get an answer backed by a test it just ran, with the run and timestamp cited.',
+      'One chat with eight AI specialists. Ask a question or attach a file, and the right one picks it up.',
     highlights: [
-      'One chat box sends each question to one of three agents. Each can use only its own tools: run a simulated test, query stored runs in SQLite, or search project notes.',
-      'Answers cite the run and time, or the note, they came from. Citations that no tool returned are removed before you see them.',
-      'Uses Gemini function calling when a key is set and falls back to fixed rules otherwise. In rule mode it sent 26 of 28 held-out questions to the right agent.',
+      'A LangGraph router chooses between chat, web search, code, PDF reports, slides, image generation, picture questions and answers from your own documents.',
+      'Gateway, auth, chat, billing and AI run as separate services. The auth, chat and billing services each have their own database login.',
+      'Checking a balance and charging it is one database update, so two requests at once can’t spend the same credits.',
     ],
-    tags: ['Python', 'FastAPI', 'SQLite', 'Gemini', 'BM25', 'C', 'JavaScript'],
-    links: [{ label: 'Source on GitHub', href: 'https://github.com/jatinacharya421ai/benchmate' }],
-    context: 'An assistant for SENTINEL. Every test runs on a simulation of its C controller, never on the real hardware.',
+    tags: ['Python', 'FastAPI', 'LangGraph', 'Gemini', 'React', 'PostgreSQL', 'Redis', 'Docker'],
+    links: [
+      { label: 'Try it live', href: 'https://askora-gateway-975897953405.us-central1.run.app/' },
+      { label: 'Source on GitHub', href: 'https://github.com/jatinacharya421ai/Askora-AI' },
+    ],
+    context: 'Runs on Google Cloud Run. You sign in with Google, and the first load can take a few seconds.',
     problem:
-      'Asking what a controller would do in a fault usually means reading its code or setting up a test by hand. An assistant can answer faster, but only if its answer comes from a test or a document rather than from a language model’s guess.',
+      'Searching the web, writing code, making slides and reading a PDF each need different instructions and tools. Choosing the tool yourself every time is a chore, and once answers cost credits, a failed or repeated request must not cost someone twice.',
     sections: [
       {
-        heading: 'Three agents, each with its own tools',
+        heading: 'Choosing the specialist',
         items: [
-          'Tester answers “what happens if…” by compiling and running SENTINEL’s C controller against the requested fault, then looking up the fault codes it raised.',
-          'Analyst answers “why did the last run stop?” by reading stored runs from SQLite.',
-          'Guide answers “how is health calculated?” by searching SENTINEL’s notes with BM25.',
+          'An attached picture goes to the vision specialist and a PDF goes to document search. Anything else is sorted by a model that must return one name from a fixed list.',
+          'If sorting fails, the question goes to normal chat. If the AI provider is busy, the app says so instead of guessing.',
+          'Document answers name the page each fact came from and link to it.',
         ],
       },
       {
-        heading: 'Keeping answers honest',
+        heading: 'Keeping credits correct',
         items: [
-          'Every claim carries a citation such as [run 1 @ 5.55s]. A citation that no tool returned is stripped before the answer is shown.',
-          'If the Gemini call fails or no key is set, fixed rules pick the agent and write the answer, so the app still works.',
-          'The FastAPI server limits each visitor to 20 questions a minute and 500 characters a question. Tests run with pytest in GitHub Actions, and the app ships as a Docker image.',
+          'Credits are reserved before the work starts, then either confirmed or refunded once.',
+          'A failed answer is refunded, and unfinished charges are found and returned later.',
+          'A payment only counts after Razorpay confirms that the exact order was paid.',
+        ],
+      },
+      {
+        heading: 'Testing and release',
+        items: [
+          'GitHub Actions tests the services, the AI agent and the interface, then starts the whole app and uses it.',
+          'A release goes to Google Cloud Run only after the services, agent, interface and infrastructure checks pass.',
         ],
       },
       {
         heading: 'What it doesn’t prove',
         items: [
-          'Results come from a simulation, not the bench, and are not for real safety decisions.',
-          'The 28 held-out questions were written alongside the project, so they are a check, not a benchmark. Rule mode misses wording like “pull the network cable”.',
-          'The Gemini path is tested against a stand-in for the API and has not yet been scored with the real model. The code was written with AI assistance.',
+          'It is a portfolio project, not a business. Payments run in test mode and it has not been tested with heavy traffic.',
+          'I have not measured how often the router picks the right specialist.',
+          'Answers come from an AI model and can be wrong. The code was written with AI assistance.',
+        ],
+      },
+    ],
+    stack:
+      'Python, FastAPI, LangGraph, LangChain, Gemini, Tavily, PostgreSQL, Redis, Qdrant or pgvector, React, Vite, Tailwind CSS, Docker, Terraform, GitHub Actions, Google Cloud Run',
+    shot: {
+      src: '/img/askora-code.webp',
+      alt: 'Askora AI building a pomodoro timer and running it in the live preview beside the chat',
+      width: 1200,
+      height: 682,
+      caption: 'The code specialist builds a small web page and runs it beside the chat.',
+    },
+    extra: {
+      src: '/img/askora-search.webp',
+      alt: 'A web search answer in Askora AI with images and numbered sources',
+      width: 1200,
+      height: 682,
+      caption: 'A web answer with numbered sources.',
+    },
+  },
+  {
+    slug: 'pulsemetrics',
+    name: 'PulseMetrics',
+    kind: 'Data warehouse in PostgreSQL',
+    year: '2026',
+    oneLiner:
+      'A revenue warehouse for a subscription business, from raw files to monthly reports on revenue, churn and customers.',
+    highlights: [
+      'Loads 123,801 generated rows through bronze, silver and gold layers, and accounts for every one as accepted, duplicate or rejected.',
+      'SQL reports cover recurring revenue, churn, net revenue retention and customer segments.',
+      '192 automated SQL checks. If a refresh fails its checks, the published data stays as it was.',
+    ],
+    tags: ['PostgreSQL', 'SQL', 'Python', 'Docker', 'Star schema', 'Data quality'],
+    links: [{ label: 'Source on GitHub', href: 'https://github.com/jatinacharya421ai/pulsemetrics-saas-analytics' }],
+    context: 'The company and its 2,000 accounts are made up. The data comes from a generator, so anyone can rebuild it.',
+    problem:
+      'Sales, billing and usage data arrive from different systems with duplicates and mistakes. If those reach the reports, revenue looks wrong and nobody can say why. Every row needs a reason for being counted or left out.',
+    sections: [
+      {
+        heading: 'From raw files to reports',
+        items: [
+          'Bronze keeps the six source files as they arrived.',
+          'Silver cleans them and records why each duplicate or bad row was left out.',
+          'Gold holds a star schema that explains each month’s revenue as new, expansion, contraction, churned or returning.',
+        ],
+      },
+      {
+        heading: 'Trusting the numbers',
+        items: [
+          'Opening revenue plus every movement must equal closing revenue in every month.',
+          'Key measures are calculated a second time from the cleaned data and compared.',
+          'I broke the input files on purpose in six ways. Each time the refresh stopped and the published data did not change.',
+        ],
+      },
+      {
+        heading: 'Asking “what if”',
+        items: [
+          'A simulator shows what a different churn rate would have meant. In December 2025, 1.00% instead of 1.19% would have kept $470 of monthly revenue.',
+        ],
+      },
+      {
+        heading: 'What it doesn’t prove',
+        items: [
+          'Growth and churn follow the generator’s settings, so they say nothing about a real market.',
+          'Customer scores rank accounts in five equal groups, so two accounts paying the same price can score differently.',
+          'Usage is sampled on at most three days a month, so “at risk” is a reason to look, not a prediction. The code was written with AI assistance.',
         ],
       },
     ],
     figure: {
-      heading: 'Held-out results, rule mode',
-      caption: 'Share correct on 28 questions not used for tuning (python -m benchmate.evaluate).',
+      heading: 'Monthly revenue by customer segment',
+      caption: 'Generated data, December 2025. The five segments add up to $255,650.',
       bars: [
-        { label: 'Right agent', value: 26 / 28, display: '26 / 28', tone: 'accent' },
-        { label: 'Right faults', value: 8 / 10, display: '8 / 10', tone: 'muted' },
-        { label: 'Right note', value: 1, display: '13 / 13', tone: 'muted' },
+        { label: 'At risk', value: 1, display: '$76,300', tone: 'accent' },
+        { label: 'Champion', value: 68200 / 76300, display: '$68,200', tone: 'muted' },
+        { label: 'Loyal', value: 56100 / 76300, display: '$56,100', tone: 'muted' },
+        { label: 'Needs attention', value: 35850 / 76300, display: '$35,850', tone: 'muted' },
+        { label: 'New', value: 19200 / 76300, display: '$19,200', tone: 'muted' },
       ],
     },
-    stack: 'Python, FastAPI, SQLite, C, Gemini function calling, BM25 search, pytest, Docker, plain JavaScript',
+    stack: 'PostgreSQL 17, SQL, PL/pgSQL, Python, pandas, NumPy, Docker',
     shot: {
-      src: '/img/benchmate-answer.webp',
-      alt: 'BenchMate answering “What happens if the heartbeat is lost at 80%?” with the run it simulated, the fault code it looked up, and a chart of requested and allowed power',
-      width: 760,
-      height: 560,
-      caption: 'A real answer in rule mode: the Tester agent ran the test, cited the run and plotted requested and allowed power.',
+      src: '/img/pulsemetrics-mrr.webp',
+      alt: 'Line chart of monthly recurring revenue in the generated data, rising from $81,700 in January 2024 to $255,650 in December 2025',
+      width: 1140,
+      height: 750,
+      caption: 'Monthly recurring revenue in the generated data.',
     },
   },
   {
@@ -213,6 +291,19 @@ export const projects: Project[] = [
   },
 ];
 
+export const internships = [
+  {
+    role: 'SDE Intern',
+    org: 'Anugat AI',
+    dates: 'May 2026 – Jul 2026',
+    logo: '/img/anugat-ai.webp',
+    points: [
+      'Built backend features in Python and FastAPI for an AI chatbot inside the ERP portal of a college in Ranchi.',
+      'Worked on concurrency and load balancing so the chatbot could serve the college’s roughly 10,000 users.',
+    ],
+  },
+];
+
 export const experience = [
   { role: 'Management Committee Member', org: 'HackerRank Campus Crew MIT', dates: 'Dec 2025 – May 2026' },
   { role: 'Management Committee Member', org: 'Goonj MAHE', dates: 'Aug 2025 – May 2026' },
@@ -230,14 +321,28 @@ export const certificates = [
 
 export const skills = [
   { group: 'Languages', items: 'Python, C, SQL, JavaScript' },
-  { group: 'Backend', items: 'FastAPI, REST APIs, SQLite, relational databases, Docker' },
-  { group: 'AI and data', items: 'LLM function calling, multi-agent routing, BM25 retrieval, scikit-learn, anomaly detection, pandas, NumPy' },
+  { group: 'Backend', items: 'FastAPI, REST APIs, PostgreSQL, Redis, data modelling' },
+  { group: 'AI and data', items: 'LangGraph, Gemini, multi-agent routing, RAG, scikit-learn, anomaly detection, pandas, NumPy' },
   { group: 'Core CS', items: 'Data structures and algorithms, object-oriented programming, DBMS' },
-  { group: 'Tools', items: 'Git, GitHub Actions, pytest' },
+  { group: 'Tools', items: 'Git, Docker, GitHub Actions, pytest' },
   { group: 'Embedded', items: 'STM32, Arduino, ESP32, CAN, MQTT' },
 ];
 
-export const achievements = [
+export type Achievement = {
+  name: string;
+  note: string;
+  href?: string;
+  date?: string;
+  banner?: { src: string; alt: string; width: number; height: number };
+};
+
+export const achievements: Achievement[] = [
+  {
+    name: 'Paytm Build for India AI Hackathon',
+    note: 'Finalist with Merchant Save Desk (Track 03)',
+    date: '2026',
+    banner: { src: '/img/paytm-hackathon.webp', alt: 'Paytm AI Hackathon, Build for India', width: 868, height: 310 },
+  },
   { name: 'NeetCode practice repo', note: 'Data structures and algorithms, SQL, Python and OOP, all public', href: 'https://github.com/jatinacharya421ai/neetcode-submissions' },
   { name: 'State English Debate Competition', note: '3rd place' },
   { name: 'State Badminton Championship', note: '5th place' },
